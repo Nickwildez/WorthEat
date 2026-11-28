@@ -1,7 +1,7 @@
 export const site = {
   name: 'Worth Eat',
   tagline: 'The Matter Of Taste!',
-  category: 'Food & Drink',
+  category: 'Jajanan Rumahan',
   instagram: '@_wortheat',
 }
 
@@ -11,13 +11,6 @@ export const navItems = [
   { label: 'Menu', href: '#menu' },
   { label: 'Galeri', href: '#gallery' },
   { label: 'Kontak', href: '#contact' },
-]
-
-export const stats = [
-  { value: '12+', label: 'Varian Jajanan' },
-  { value: '5', label: 'Kategori Menu' },
-  { value: '100%', label: 'Rasa Rumahan' },
-  { value: '1', label: 'UMKM Lokal' },
 ]
 
 export const menuCategories = ['Semua', 'Pangsit', 'Cireng', 'Dimsum', 'Lainnya']

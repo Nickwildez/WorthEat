@@ -29,20 +29,19 @@ const handleImageError = (event) => {
       </div>
       <div class="about-copy">
         <span class="eyebrow">Tentang Kami</span>
-        <h2>Rasa Rumahan dalam Setiap Jajanan</h2>
+        <h2>Jajanan yang biasa kami buat sendiri</h2>
         <p>
-          {{ site.name }} adalah UMKM jajanan rumahan yang menghadirkan camilan dan makanan ringan
-          dengan cita rasa yang akrab di lidah. Kami percaya makanan enak tidak perlu rumit, cukup
-          dibuat dengan bahan yang segar dan perhatian yang tulus.
+          {{ site.name }} adalah usaha jajanan rumahan. Kami membuat pangsit, cireng, dimsum,
+          cibay, dan lumpia untuk pesanan harian.
         </p>
         <p>
-          Mulai dari pangsit kuah, cireng, dimsum, sampai cibay dan lumpia, setiap pesanan kami siapkan
-          dengan higienis dan dikirim langsung kepada Anda melalui WhatsApp.
+          Pemesanan dilakukan lewat WhatsApp. Silakan tanya stok, harga, dan jadwal pengambilan
+          sebelum memesan.
         </p>
         <div class="about-points">
-          <div class="point"><span>✓</span> Bahan segar dan higienis</div>
-          <div class="point"><span>✓</span> Rasa rumahan yang akrab</div>
-          <div class="point"><span>✓</span> Pemesanan praktis via WhatsApp</div>
+          <div class="point"><span>✓</span> Bahan segar</div>
+          <div class="point"><span>✓</span> Resep rumahan</div>
+          <div class="point"><span>✓</span> Pesan lewat WhatsApp</div>
         </div>
         <button class="btn btn-primary" @click="scrollToSection('#menu')">Lihat Menu</button>
       </div>

@@ -30,28 +30,27 @@ const handleOrderItem = () => {
 </template>
 
 <style scoped>
+/* Navbar */
 :deep(.navbar) {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: #fffaf6;
+  background: var(--bg);
   border-bottom: 1px solid transparent;
   transition:
     background 0.25s ease,
-    box-shadow 0.25s ease,
     border-color 0.25s ease;
 }
 :deep(.navbar.scrolled) {
-  background: #fffaf6;
+  background: var(--bg);
   border-color: var(--border);
-  box-shadow: 0 4px 20px #e8ddd5;
 }
 :deep(.nav-inner) {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  min-height: 76px;
+  min-height: 72px;
 }
 :deep(.brand) {
   display: inline-flex;
@@ -92,7 +91,7 @@ const handleOrderItem = () => {
   color: var(--primary);
 }
 :deep(.nav-cta) {
-  padding: 0.7rem 1.1rem;
+  padding: 0.65rem 1.05rem;
   margin-left: 0.25rem;
 }
 :deep(.menu-toggle) {
@@ -100,8 +99,8 @@ const handleOrderItem = () => {
   width: 44px;
   height: 44px;
   border: 1px solid var(--border);
-  background: #fff;
-  border-radius: 10px;
+  background: var(--surface);
+  border-radius: 4px;
   padding: 10px;
   cursor: pointer;
   flex-direction: column;
@@ -112,13 +111,12 @@ const handleOrderItem = () => {
   display: block;
   height: 2px;
   background: var(--text);
-  border-radius: 2px;
 }
 
 /* Hero */
 :deep(.hero) {
-  padding: 4.5rem 0 5rem;
-  background: #fff6f0;
+  padding: 4rem 0 4.5rem;
+  background: var(--bg);
   overflow: hidden;
 }
 :deep(.hero-grid) {
@@ -128,60 +126,36 @@ const handleOrderItem = () => {
   align-items: center;
 }
 :deep(.hero-copy h1) {
-  font-size: clamp(2.2rem, 5.5vw, 4rem);
-  line-height: 1.1;
+  font-size: clamp(2.1rem, 5vw, 3.6rem);
+  line-height: 1.08;
   margin: 0 0 1.25rem;
-  letter-spacing: -0.02em;
 }
 :deep(.hero-copy h1 span) {
   color: var(--primary);
 }
 :deep(.hero-copy > p) {
   color: var(--muted);
-  font-size: 1.05rem;
-  max-width: 58ch;
+  font-size: 1.02rem;
+  max-width: 56ch;
   margin: 0 0 1.75rem;
 }
 :deep(.hero-actions) {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.85rem;
-  margin-bottom: 2.25rem;
-}
-:deep(.hero-stats) {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.85rem;
-}
-:deep(.stat-card) {
-  padding: 1rem 0.75rem;
-  background: #ffffff;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  text-align: center;
-}
-:deep(.stat-card strong) {
-  display: block;
-  font-size: 1.35rem;
-  color: var(--primary);
-  line-height: 1.2;
-}
-:deep(.stat-card span) {
-  font-size: 0.78rem;
-  color: var(--muted);
-  line-height: 1.3;
+  gap: 0.75rem;
 }
 :deep(.hero-visual) {
   position: relative;
 }
 :deep(.image-frame) {
-  border-radius: var(--radius);
+  border-radius: 4px;
   overflow: hidden;
-  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
 }
 :deep(.hero-image) {
   position: relative;
-  min-height: 480px;
+  min-height: 460px;
 }
 :deep(.hero-photo) {
   position: absolute;
@@ -192,29 +166,21 @@ const handleOrderItem = () => {
 }
 :deep(.hero-image .placeholder-image) {
   display: none;
-  min-height: 480px;
+  min-height: 460px;
 }
-:deep(.floating-card) {
-  position: absolute;
-  left: -1rem;
-  bottom: 2rem;
-  background: #fff;
-  padding: 1.1rem 1.25rem;
-  border-radius: 14px;
-  box-shadow: 0 12px 30px #ddd1ca;
-  max-width: 240px;
-  border: 1px solid var(--border);
-}
-:deep(.floating-card strong) {
-  display: block;
-  margin-bottom: 0.25rem;
-  color: var(--accent);
-}
-:deep(.floating-card p) {
-  margin: 0;
-  font-size: 0.9rem;
+:deep(.hero-caption) {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.75rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
   color: var(--muted);
-  line-height: 1.45;
+}
+:deep(.hero-caption span:last-child) {
+  color: var(--text);
+  font-weight: 600;
 }
 
 /* About */
@@ -226,7 +192,7 @@ const handleOrderItem = () => {
 }
 :deep(.about-image) {
   position: relative;
-  min-height: 420px;
+  min-height: 400px;
 }
 :deep(.about-photo) {
   position: absolute;
@@ -237,11 +203,11 @@ const handleOrderItem = () => {
 }
 :deep(.about-image .placeholder-image) {
   display: none;
-  min-height: 420px;
+  min-height: 400px;
 }
 :deep(.about-copy h2) {
-  font-size: clamp(1.8rem, 4vw, 2.8rem);
-  line-height: 1.2;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  line-height: 1.15;
   margin: 0 0 1rem;
 }
 :deep(.about-copy p) {
@@ -251,23 +217,16 @@ const handleOrderItem = () => {
 :deep(.about-points) {
   margin: 1.5rem 0;
   display: grid;
-  gap: 0.65rem;
+  gap: 0.5rem;
 }
 :deep(.point) {
   display: flex;
-  align-items: center;
-  gap: 0.65rem;
+  align-items: baseline;
+  gap: 0.6rem;
   font-weight: 500;
 }
 :deep(.point span) {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: #dcebe6;
   color: var(--accent);
-  display: grid;
-  place-items: center;
-  font-size: 0.75rem;
   font-weight: 700;
   flex-shrink: 0;
 }
@@ -276,8 +235,7 @@ const handleOrderItem = () => {
 :deep(.card) {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: 0 2px 8px #efe6df;
+  border-radius: 4px;
 }
 
 /* Menu */
@@ -285,28 +243,30 @@ const handleOrderItem = () => {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.65rem;
-  margin-bottom: 2.5rem;
+  gap: 0.5rem;
+  margin-bottom: 2.25rem;
 }
 :deep(.tab-btn) {
-  padding: 0.65rem 1.25rem;
-  border-radius: 999px;
+  padding: 0.6rem 1.1rem;
+  border-radius: 4px;
   border: 1px solid var(--border);
-  background: #fff;
+  background: transparent;
   color: var(--muted);
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s;
 }
 :deep(.tab-btn:hover) {
-  border-color: #d4b8aa;
+  border-color: #c3ae9d;
   color: var(--text);
 }
 :deep(.tab-btn.active) {
   background: var(--primary);
   color: #fff;
   border-color: var(--primary);
-  box-shadow: 0 6px 16px #e7c4be;
 }
 :deep(.menu-grid) {
   display: grid;
@@ -315,18 +275,15 @@ const handleOrderItem = () => {
 }
 :deep(.menu-card) {
   overflow: hidden;
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+  transition: border-color 0.2s ease;
 }
 :deep(.menu-card:hover) {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow);
+  border-color: #c8b6a6;
 }
 :deep(.menu-image) {
   position: relative;
-  height: 210px;
-  background: #f3e8df;
+  height: 200px;
+  background: var(--surface-alt);
 }
 :deep(.menu-img) {
   width: 100%;
@@ -338,7 +295,7 @@ const handleOrderItem = () => {
   display: none;
   height: 100%;
   border: 0;
-  border-bottom: 1px dashed #d8c3b6;
+  border-bottom: 1px dashed #cdbbab;
   border-radius: 0;
   position: absolute;
   inset: 0;
@@ -355,7 +312,7 @@ const handleOrderItem = () => {
 }
 :deep(.menu-body h3) {
   margin: 0;
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   line-height: 1.3;
 }
 :deep(.price) {
@@ -369,11 +326,11 @@ const handleOrderItem = () => {
   font-size: 0.92rem;
 }
 :deep(.btn-sm) {
-  padding: 0.55rem 1rem;
+  padding: 0.5rem 0.95rem;
   font-size: 0.88rem;
 }
 
-/* Gallery - Pinterest style masonry with CSS columns */
+/* Gallery - masonry with CSS columns */
 :deep(.gallery-grid) {
   display: block;
   columns: 3;
@@ -385,10 +342,10 @@ const handleOrderItem = () => {
   margin: 0 0 1rem;
   break-inside: avoid;
   -webkit-column-break-inside: avoid;
-  transition: transform 0.25s ease;
+  transition: opacity 0.2s ease;
 }
 :deep(.gallery-item:hover) {
-  transform: translateY(-3px);
+  opacity: 0.9;
 }
 :deep(.gallery-img) {
   width: 100%;
@@ -411,8 +368,8 @@ const handleOrderItem = () => {
   align-items: start;
 }
 :deep(.contact-info h2) {
-  font-size: clamp(1.8rem, 4vw, 2.8rem);
-  line-height: 1.2;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  line-height: 1.15;
   margin: 0 0 1rem;
 }
 :deep(.contact-info > p) {
@@ -422,29 +379,30 @@ const handleOrderItem = () => {
 :deep(.info-cards) {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1rem;
+  gap: 1rem 2rem;
 }
 :deep(.info-card) {
-  padding: 1rem;
-  background: var(--surface-alt);
-  border-radius: 14px;
-  border: 1px solid #f0ddd2;
+  padding: 0 0 0.85rem;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
 }
 :deep(.info-card strong) {
   display: block;
-  font-size: 0.82rem;
-  color: var(--primary);
+  font-size: 0.78rem;
+  color: var(--muted);
   margin-bottom: 0.25rem;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
 }
 :deep(.info-card span) {
-  font-size: 0.92rem;
-  color: #4a4039;
+  font-size: 0.95rem;
+  color: var(--text);
   word-break: break-word;
 }
 :deep(.contact-form) {
-  padding: 2rem;
+  padding: 1.75rem;
 }
 :deep(.contact-form label) {
   display: block;
@@ -454,15 +412,15 @@ const handleOrderItem = () => {
   display: block;
   font-weight: 600;
   font-size: 0.9rem;
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.4rem;
 }
 :deep(.contact-form input),
 :deep(.contact-form textarea),
 :deep(.contact-form select) {
   width: 100%;
-  padding: 0.85rem 1rem;
-  border: 1px solid #ddd0c7;
-  border-radius: 12px;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid #d5c6b8;
+  border-radius: 4px;
   font: inherit;
   color: var(--text);
   background: #fff;
@@ -474,12 +432,12 @@ const handleOrderItem = () => {
 :deep(.contact-form textarea:focus),
 :deep(.contact-form select:focus) {
   outline: none;
-  border-color: #d89a90;
-  box-shadow: 0 0 0 4px #f6ded9;
+  border-color: #b98b7f;
+  box-shadow: 0 0 0 3px #ead9d2;
 }
 :deep(.contact-form textarea) {
   resize: vertical;
-  min-height: 120px;
+  min-height: 110px;
 }
 :deep(.contact-form .btn) {
   width: 100%;
@@ -487,18 +445,18 @@ const handleOrderItem = () => {
 :deep(.form-error) {
   margin: 0 0 1rem;
   padding: 0.8rem 1rem;
-  background: #f9e4e1;
-  color: #9f2f24;
-  border-radius: 10px;
+  background: #f6e0dc;
+  color: #8f2c20;
+  border-radius: 4px;
   font-size: 0.9rem;
   font-weight: 500;
 }
 :deep(.form-success) {
   margin: 1rem 0 0;
   padding: 0.85rem 1rem;
-  background: #dcebe6;
+  background: #dfe9e3;
   color: var(--accent);
-  border-radius: 10px;
+  border-radius: 4px;
   font-size: 0.9rem;
   font-weight: 500;
 }
@@ -513,9 +471,9 @@ const handleOrderItem = () => {
 :deep(.order-summary) {
   margin-bottom: 1.5rem;
   padding: 1rem;
-  background: #fffaf6;
+  background: var(--bg);
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 4px;
 }
 :deep(.order-summary-head) {
   display: flex;
@@ -526,34 +484,34 @@ const handleOrderItem = () => {
 }
 :deep(.order-summary-head h3) {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: 1.1rem;
 }
 :deep(.order-count) {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: var(--muted);
   background: #fff;
   border: 1px solid var(--border);
-  padding: 0.2rem 0.6rem;
-  border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+  border-radius: 3px;
 }
 :deep(.empty-order) {
   color: var(--muted);
   font-size: 0.92rem;
   padding: 0.75rem;
   background: #fff;
-  border-radius: 10px;
-  border: 1px dashed #d8c3b6;
+  border-radius: 4px;
+  border: 1px dashed #cdbbab;
 }
 :deep(.order-list) {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.65rem;
 }
 :deep(.order-item) {
   padding: 0.85rem;
   background: #fff;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 4px;
 }
 :deep(.order-item-info) {
   display: flex;
@@ -579,7 +537,7 @@ const handleOrderItem = () => {
   display: inline-flex;
   align-items: center;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 4px;
   overflow: hidden;
   background: #fff;
 }
@@ -593,7 +551,7 @@ const handleOrderItem = () => {
   color: var(--text);
 }
 :deep(.qty-btn:hover) {
-  background: #fff1e8;
+  background: var(--surface-alt);
 }
 :deep(.qty-value) {
   width: 36px;
@@ -610,7 +568,7 @@ const handleOrderItem = () => {
 :deep(.remove-btn) {
   border: 0;
   background: transparent;
-  color: #9f2f24;
+  color: #8f2c20;
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
@@ -637,13 +595,13 @@ const handleOrderItem = () => {
 :deep(.footer) {
   background: #211b18;
   color: #efe7e2;
-  padding: 3.5rem 0 0;
+  padding: 3rem 0 0;
 }
 :deep(.footer-inner) {
   display: flex;
   justify-content: space-between;
   gap: 2rem;
-  padding-bottom: 2.5rem;
+  padding-bottom: 2.25rem;
   border-bottom: 1px solid #3d3530;
 }
 :deep(.footer-brand .brand-text small) {
@@ -651,7 +609,7 @@ const handleOrderItem = () => {
 }
 :deep(.footer-inner p) {
   color: #b8aaa1;
-  max-width: 400px;
+  max-width: 380px;
   margin: 1rem 0 0;
   font-size: 0.94rem;
 }
@@ -686,10 +644,6 @@ const handleOrderItem = () => {
   :deep(.hero-image .placeholder-image) {
     min-height: 400px;
   }
-  :deep(.floating-card) {
-    left: 1rem;
-    bottom: 1rem;
-  }
   :deep(.menu-grid) {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -710,36 +664,27 @@ const handleOrderItem = () => {
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    background: #fff;
+    background: var(--surface);
     padding: 1rem;
     border-bottom: 1px solid var(--border);
-    box-shadow: 0 12px 30px #ddd1ca;
   }
   :deep(.nav-links.open) {
     display: flex;
   }
   :deep(.nav-links a) {
     padding: 0.75rem 0.5rem;
-    border-bottom: 1px solid #f3ebe5;
+    border-bottom: 1px solid var(--border);
   }
   :deep(.nav-cta) {
     margin: 0.75rem 0 0;
     width: 100%;
   }
   :deep(.hero) {
-    padding: 3rem 0 4rem;
-  }
-  :deep(.hero-stats) {
-    grid-template-columns: repeat(2, 1fr);
+    padding: 3rem 0 3.5rem;
   }
   :deep(.hero-image),
   :deep(.hero-image .placeholder-image) {
     min-height: 320px;
-  }
-  :deep(.floating-card) {
-    position: static;
-    max-width: none;
-    margin-top: 1rem;
   }
   :deep(.menu-grid),
   :deep(.info-cards),
@@ -775,12 +720,6 @@ const handleOrderItem = () => {
   }
   :deep(.hero-actions .btn) {
     width: 100%;
-  }
-  :deep(.stat-card) {
-    padding: 0.85rem 0.5rem;
-  }
-  :deep(.stat-card strong) {
-    font-size: 1.15rem;
   }
 }
 </style>
