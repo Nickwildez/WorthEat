@@ -16,7 +16,10 @@ const { scrollToSection } = useScrollToSection()
             <small>{{ site.category }}</small>
           </span>
         </div>
-        <p>Jajanan rumahan. Pesan langsung lewat WhatsApp.</p>
+        <p>
+          UMKM jajanan rumahan dengan cita rasa segar dan akrab di lidah. Pemesanan praktis langsung
+          melalui WhatsApp.
+        </p>
       </div>
       <div class="footer-links">
         <a href="#about" @click.prevent="scrollToSection('#about')">Tentang</a>
@@ -26,7 +29,7 @@ const { scrollToSection } = useScrollToSection()
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>© 2026 {{ site.name }}.</span>
+      <span>© 2026 {{ site.name }}. All rights reserved.</span>
     </div>
   </footer>
 </template>

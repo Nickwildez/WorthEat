@@ -13,8 +13,8 @@ const handleImageError = (event) => {
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Galeri</span>
-        <h2>Foto menu dan daftar harga</h2>
-        <p>Beberapa foto jajanan dan poster harga {{ site.name }}.</p>
+        <h2>Jajanan & Momen {{ site.name }}</h2>
+        <p>Koleksi foto jajanan dan daftar harga {{ site.name }}.</p>
       </div>
       <div class="gallery-grid">
         <div v-for="(image, index) in galleryImages" :key="image.src" class="image-frame gallery-item">

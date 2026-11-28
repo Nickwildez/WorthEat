@@ -1,5 +1,5 @@
 <script setup>
-import { site } from '../data/content'
+import { site, stats } from '../data/content'
 import { useScrollToSection } from '../composables/useScrollToSection'
 
 const { scrollToSection } = useScrollToSection()
@@ -14,15 +14,21 @@ const handleImageError = (event) => {
   <section id="home" class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <span class="eyebrow">Jajanan Rumahan</span>
-        <h1>Pangsit, cireng, dimsum. <span>Dibuat rumahan.</span></h1>
+        <span class="eyebrow">UMKM Jajanan Rumahan</span>
+        <h1>Jajanan Enak dengan <span>Cita Rasa Rumahan</span></h1>
         <p>
-          Pilih menu favoritmu, masukkan ke daftar pesanan, lalu kirim lewat WhatsApp.
-          Kami konfirmasi ketersediaan dan totalnya sebelum pesanan diproses.
+          {{ site.name }} menghadirkan pilihan jajanan favorit yang dibuat segar dan higienis.
+          Dari pangsit kuah hingga cireng renyah, semua siap menemani hari Anda.
         </p>
         <div class="hero-actions">
           <button class="btn btn-primary" @click="scrollToSection('#menu')">Lihat Menu</button>
           <button class="btn btn-outline" @click="scrollToSection('#contact')">Pesan Sekarang</button>
+        </div>
+        <div class="hero-stats">
+          <div v-for="stat in stats" :key="stat.label" class="stat-card">
+            <strong>{{ stat.value }}</strong>
+            <span>{{ stat.label }}</span>
+          </div>
         </div>
       </div>
 
@@ -41,10 +47,10 @@ const handleImageError = (event) => {
             </div>
           </div>
         </div>
-        <p class="hero-caption">
-          <span>Dimsum Goreng Keju</span>
-          <span>Rp20.000</span>
-        </p>
+        <div class="floating-card">
+          <strong>{{ site.tagline }}</strong>
+          <p>Jajanan rumahan yang segar, renyah, dan dibuat dengan telaten.</p>
+        </div>
       </div>
     </div>
   </section>

@@ -30,11 +30,11 @@ const orderItem = (item) => {
   <section id="menu" class="section section-alt">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Menu</span>
-        <h2>Pilih jajananmu</h2>
+        <span class="eyebrow">Menu Jajanan</span>
+        <h2>Pilihan Jajanan Favorit</h2>
         <p>
-          Klik "Pesan Menu Ini" untuk menambahkan ke daftar pesanan. Menu yang belum ada namanya
-          bisa ditanyakan lewat WhatsApp.
+          Pilih menu, lalu klik "Pesan Menu Ini" untuk menambahkannya ke pesanan. Menu bertanda
+          "Menu Tidak Diketahui" belum memiliki nama dan harga, silakan tanyakan via WhatsApp.
         </p>
       </div>
 
