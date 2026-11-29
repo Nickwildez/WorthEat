@@ -2,6 +2,7 @@
 import { computed, reactive, ref } from 'vue'
 import { site } from '../data/content'
 import { useCart } from '../composables/useCart'
+import { useScrollToSection } from '../composables/useScrollToSection'
 
 const {
   cartItems,
@@ -13,6 +14,9 @@ const {
   totalPrice,
   formatRupiah,
 } = useCart()
+
+const { scrollToSection } = useScrollToSection()
+const backToMenu = () => scrollToSection('#menu')
 
 const form = reactive({
   name: '',
@@ -126,7 +130,13 @@ const submitForm = () => {
         </div>
       </div>
 
-      <form class="card contact-form" @submit.prevent="submitForm">
+      <form id="order-form" class="card contact-form" @submit.prevent="submitForm">
+        <div class="form-back-bar">
+          <button type="button" class="btn btn-outline btn-sm back-to-menu" @click="backToMenu">
+            ← Kembali ke Menu
+          </button>
+        </div>
+
         <div class="order-summary">
           <div class="order-summary-head">
             <h3>Pesanan Anda</h3>
@@ -152,7 +162,29 @@ const submitForm = () => {
                 <span class="order-item-total">
                   {{ item.priceNumber ? formatRupiah(item.priceNumber * item.qty) : '-' }}
                 </span>
-                <button type="button" class="remove-btn" @click="removeItem(item.id)">Hapus</button>
+                <button
+                  type="button"
+                  class="remove-btn"
+                  :aria-label="`Hapus ${item.name} dari pesanan`"
+                  title="Hapus dari pesanan"
+                  @click="removeItem(item.id)"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 6h18" />
+                    <path d="M8 6V4h8v2" />
+                    <path d="M19 6l-1 14H6L5 6" />
+                    <path d="M10 11v5" />
+                    <path d="M14 11v5" />
+                  </svg>
+                </button>
               </div>
             </div>
           </div>

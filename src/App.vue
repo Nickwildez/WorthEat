@@ -11,6 +11,16 @@ import { useScrollToSection } from "./composables/useScrollToSection";
 const { scrollToSection } = useScrollToSection();
 
 const handleOrderItem = () => {
+  const orderForm = document.querySelector("#order-form");
+
+  if (orderForm) {
+    orderForm.scrollIntoView({
+      behavior: "smooth",
+      block: window.matchMedia("(max-width: 768px)").matches ? "center" : "start",
+    });
+    return;
+  }
+
   scrollToSection("#contact");
 };
 </script>
@@ -443,8 +453,25 @@ const handleOrderItem = () => {
   color: var(--text);
   word-break: break-word;
 }
+:deep(#order-form) {
+  scroll-margin-top: 90px;
+}
 :deep(.contact-form) {
   padding: 2rem;
+}
+:deep(.form-back-bar) {
+  position: sticky;
+  top: 88px;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+  margin: -0.75rem -0.75rem 1rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+:deep(.back-to-menu) {
+  flex-shrink: 0;
 }
 :deep(.contact-form label) {
   display: block;
@@ -608,16 +635,33 @@ const handleOrderItem = () => {
   font-size: 0.9rem;
 }
 :deep(.remove-btn) {
-  border: 0;
-  background: transparent;
-  color: var(--primary-dark);
-  font-size: 0.82rem;
-  font-weight: 600;
+  width: 34px;
+  height: 34px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #f0c9c3;
+  border-radius: 10px;
+  background: #fdecea;
+  color: var(--primary);
   cursor: pointer;
-  padding: 0.25rem;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+:deep(.remove-btn svg) {
+  width: 16px;
+  height: 16px;
 }
 :deep(.remove-btn:hover) {
-  text-decoration: underline;
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+:deep(.remove-btn:active) {
+  transform: scale(0.94);
 }
 :deep(.order-total) {
   display: flex;
@@ -756,6 +800,9 @@ const handleOrderItem = () => {
   :deep(.footer-inner) {
     flex-direction: column;
     align-items: flex-start;
+  }
+  :deep(#order-form) {
+    scroll-margin-top: 0;
   }
   :deep(.contact-form) {
     padding: 1.5rem;
