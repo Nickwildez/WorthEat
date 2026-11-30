@@ -8,8 +8,11 @@
   --primary-dark: #8f2c20;
   --accent: #2f5a47;
   --border: #ddd2c5;
-  --shadow: 0 10px 30px #e3d8cb;
   --radius: 18px;
+  --hero-bg: #8f2c20;
+  --hero-text: #fff8f3;
+  --hero-muted: #f4ddd6;
+  --hero-accent: #ffd6bf;
   --container: 1180px;
 }
 
@@ -95,7 +98,7 @@ button {
   border: 1px solid transparent;
   cursor: pointer;
   font-weight: 600;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
 }
 
 .btn:hover {
@@ -109,7 +112,6 @@ button {
 .btn-primary {
   background: var(--primary);
   color: #fff;
-  box-shadow: 0 10px 24px #e2c3bc;
 }
 
 .btn-primary:hover {
@@ -140,6 +142,43 @@ button {
   padding: 1.5rem;
   font-weight: 600;
   letter-spacing: 0.02em;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.brand-logo {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  object-position: center;
+  flex-shrink: 0;
+}
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.brand-text strong {
+  font-size: 1.05rem;
+}
+.brand-text small {
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.image-frame {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
 }
 
 @media (max-width: 768px) {

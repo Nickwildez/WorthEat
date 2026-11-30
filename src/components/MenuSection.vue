@@ -33,8 +33,8 @@ const orderItem = (item) => {
         <span class="eyebrow">Menu Jajanan</span>
         <h2>Pilihan Jajanan Favorit</h2>
         <p>
-          Pilih menu, lalu klik "Pesan Menu Ini" untuk menambahkannya ke pesanan. Menu bertanda
-          "Menu Tidak Diketahui" belum memiliki nama dan harga, silakan tanyakan via WhatsApp.
+          Pilih menu, lalu klik "Pesan Menu Ini" untuk menambahkannya ke pesanan. Beberapa menu
+          Dimsum belum memiliki deskripsi dan harga, silakan tanyakan via WhatsApp.
         </p>
       </div>
 
@@ -82,3 +82,107 @@ const orderItem = (item) => {
     </div>
   </section>
 </template>
+
+<style scoped>
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-bottom: 2.5rem;
+}
+.tab-btn {
+  padding: 0.65rem 1.25rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.tab-btn:hover {
+  border-color: #c9b4a4;
+  color: var(--text);
+}
+.tab-btn.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.menu-card {
+  overflow: hidden;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease;
+}
+.menu-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary);
+}
+.menu-image {
+  position: relative;
+  height: 210px;
+  background: #efe5d8;
+}
+.menu-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.menu-placeholder {
+  display: none;
+  height: 100%;
+  border: 0;
+  border-bottom: 1px dashed #cdbbab;
+  border-radius: 0;
+  position: absolute;
+  inset: 0;
+}
+.menu-body {
+  padding: 1.25rem;
+}
+.menu-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: flex-start;
+  margin-bottom: 0.5rem;
+}
+.menu-body h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+.price {
+  color: var(--primary);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.menu-body p {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.btn-sm {
+  padding: 0.55rem 1rem;
+  font-size: 0.88rem;
+}
+
+@media (max-width: 1024px) {
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 768px) {
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>

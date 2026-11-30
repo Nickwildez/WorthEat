@@ -49,3 +49,65 @@ const handleImageError = (event) => {
     </div>
   </section>
 </template>
+
+<style scoped>
+.about-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 3rem;
+  align-items: center;
+}
+.about-image {
+  position: relative;
+  min-height: 420px;
+}
+.about-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.about-image .placeholder-image {
+  display: none;
+  min-height: 420px;
+}
+.about-copy h2 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  line-height: 1.2;
+  margin: 0 0 1rem;
+}
+.about-copy p {
+  color: var(--muted);
+  margin: 0 0 1rem;
+}
+.about-points {
+  margin: 1.5rem 0;
+  display: grid;
+  gap: 0.65rem;
+}
+.point {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-weight: 500;
+}
+.point span {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #dde8e2;
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1024px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
