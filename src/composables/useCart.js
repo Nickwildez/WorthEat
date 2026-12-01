@@ -15,39 +15,46 @@ const formatRupiah = (value) =>
     maximumFractionDigits: 0,
   }).format(value)
 
+const buildKey = (item, variant) => (variant ? `${item.id}::${variant.id}` : item.id)
+
 export function useCart() {
-  const addItem = (item) => {
-    const priceNumber = item.priceNumber ?? parsePrice(item.price)
-    const existing = cartItems.value.find((entry) => entry.id === item.id)
+  const addItem = (item, variant = null, qty = 1) => {
+    const source = variant || item
+    const priceNumber = source.priceNumber ?? parsePrice(source.price)
+    const key = buildKey(item, variant)
+    const existing = cartItems.value.find((entry) => entry.key === key)
     if (existing) {
-      existing.qty += 1
+      existing.qty += qty
       return
     }
     cartItems.value.push({
+      key,
       id: item.id,
+      variantId: variant?.id ?? null,
+      variantLabel: variant?.label ?? '',
       name: item.name,
-      price: item.price,
+      price: variant ? variant.price : item.price,
       priceNumber,
-      qty: 1,
+      qty,
     })
   }
 
-  const removeItem = (id) => {
-    cartItems.value = cartItems.value.filter((item) => item.id !== id)
+  const removeItem = (key) => {
+    cartItems.value = cartItems.value.filter((item) => item.key !== key)
   }
 
-  const increaseQty = (id) => {
-    const item = cartItems.value.find((entry) => entry.id === id)
+  const increaseQty = (key) => {
+    const item = cartItems.value.find((entry) => entry.key === key)
     if (item) item.qty += 1
   }
 
-  const decreaseQty = (id) => {
-    const item = cartItems.value.find((entry) => entry.id === id)
+  const decreaseQty = (key) => {
+    const item = cartItems.value.find((entry) => entry.key === key)
     if (!item) return
     if (item.qty > 1) {
       item.qty -= 1
     } else {
-      removeItem(id)
+      removeItem(key)
     }
   }
 

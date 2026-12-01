@@ -39,6 +39,8 @@ const hasOrder = computed(() => cartItems.value.length > 0)
 const priceLabel = (item) =>
   item.priceNumber ? formatRupiah(item.priceNumber) : 'harga menyesuaikan konfirmasi'
 
+const itemLabel = (item) => (item.variantLabel ? `${item.name} (${item.variantLabel})` : item.name)
+
 const submitForm = () => {
   errorMessage.value = ''
 
@@ -54,7 +56,7 @@ const submitForm = () => {
 
   const orderLines = cartItems.value.map(
     (item, index) =>
-      `${index + 1}. ${item.name} x${item.qty} @ ${priceLabel(item)} = ${
+      `${index + 1}. ${itemLabel(item)} x${item.qty} @ ${priceLabel(item)} = ${
         item.priceNumber ? formatRupiah(item.priceNumber * item.qty) : 'menyesuaikan konfirmasi'
       }`,
   )
@@ -121,7 +123,11 @@ const submitForm = () => {
           </div>
           <div class="info-card">
             <strong>Instagram</strong>
-            <span>{{ site.instagram }}</span>
+            <span>
+              <a :href="site.instagramUrl" target="_blank" rel="noopener noreferrer">
+                {{ site.instagram }}
+              </a>
+            </span>
           </div>
           <div class="info-card">
             <strong>Jam Operasional</strong>
@@ -148,16 +154,16 @@ const submitForm = () => {
           </div>
 
           <div v-else class="order-list">
-            <div v-for="item in cartItems" :key="item.id" class="order-item">
+            <div v-for="item in cartItems" :key="item.key" class="order-item">
               <div class="order-item-info">
-                <strong>{{ item.name }}</strong>
+                <strong>{{ itemLabel(item) }}</strong>
                 <span>{{ priceLabel(item) }} / item</span>
               </div>
               <div class="order-item-actions">
                 <div class="qty-control">
-                  <button type="button" class="qty-btn" @click="decreaseQty(item.id)" aria-label="Kurangi">−</button>
+                  <button type="button" class="qty-btn" @click="decreaseQty(item.key)" aria-label="Kurangi">−</button>
                   <span class="qty-value">{{ item.qty }}</span>
-                  <button type="button" class="qty-btn" @click="increaseQty(item.id)" aria-label="Tambah">+</button>
+                  <button type="button" class="qty-btn" @click="increaseQty(item.key)" aria-label="Tambah">+</button>
                 </div>
                 <span class="order-item-total">
                   {{ item.priceNumber ? formatRupiah(item.priceNumber * item.qty) : '-' }}
@@ -165,9 +171,9 @@ const submitForm = () => {
                 <button
                   type="button"
                   class="remove-btn"
-                  :aria-label="`Hapus ${item.name} dari pesanan`"
+                  :aria-label="`Hapus ${itemLabel(item)} dari pesanan`"
                   title="Hapus dari pesanan"
-                  @click="removeItem(item.id)"
+                  @click="removeItem(item.key)"
                 >
                   <svg
                     viewBox="0 0 24 24"
@@ -293,6 +299,17 @@ const submitForm = () => {
   font-size: 0.92rem;
   color: var(--text);
   word-break: break-word;
+}
+.info-card a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  transition: color 0.2s ease;
+}
+.info-card a:hover {
+  color: var(--primary-dark);
 }
 #order-form {
   scroll-margin-top: 90px;
