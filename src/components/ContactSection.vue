@@ -28,7 +28,7 @@ const submitted = ref(false)
 const errorMessage = ref('')
 
 const whatsappNumber = (import.meta.env.VITE_WHATSAPP_NUMBER || '').replace(/[^\d]/g, '')
-const whatsappDisplay = import.meta.env.VITE_WHATSAPP_DISPLAY || '+62 856-9264-1269'
+const whatsappDisplay = import.meta.env.VITE_WHATSAPP_DISPLAY
 
 const hasOrder = computed(() => cartItems.value.length > 0)
 
