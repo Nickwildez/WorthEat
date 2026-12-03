@@ -21,10 +21,6 @@ const backToMenu = () => scrollToSection('#menu')
 const form = reactive({
   name: '',
   phone: '',
-  type: 'Pemesanan',
-  date: '',
-  time: '',
-  guests: '',
   note: '',
 })
 
@@ -41,6 +37,60 @@ const priceLabel = (item) =>
 
 const itemLabel = (item) => (item.variantLabel ? `${item.name} (${item.variantLabel})` : item.name)
 
+const formatOrderDateTime = (date = new Date()) => {
+  const datePart = new Intl.DateTimeFormat('id-ID', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'Asia/Jakarta',
+  }).format(date)
+
+  const timePart = new Intl.DateTimeFormat('id-ID', {
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+    timeZone: 'Asia/Jakarta',
+  })
+    .format(date)
+    .replace('.', ':')
+
+  return `${datePart}, ${timePart} WIB`
+}
+
+const handlePhoneInput = (event) => {
+  const input = event.target
+  let value = input.value.replace(/[^\d\s.-]/g, '').replace(/^[\s.-]+/, '')
+  const digits = value.replace(/\D/g, '')
+
+  if (!(digits === '' || digits === '0' || digits.startsWith('08'))) {
+    input.value = form.phone
+    return
+  }
+
+  let limited = value
+  if (digits.length > 13) {
+    let count = 0
+    limited = ''
+    for (const char of value) {
+      if (/\d/.test(char)) {
+        if (count === 13) break
+        count += 1
+      }
+      limited += char
+    }
+  }
+
+  form.phone = limited
+  input.value = limited
+}
+
+const isValidPhone = (value) => {
+  const digits = value.replace(/\D/g, '')
+  if (!digits) return true
+  return /^08\d{8,11}$/.test(digits)
+}
+
 const submitForm = () => {
   errorMessage.value = ''
 
@@ -54,6 +104,14 @@ const submitForm = () => {
     return
   }
 
+  if (!isValidPhone(form.phone)) {
+    errorMessage.value =
+      'Format nomor tidak valid. Gunakan nomor Indonesia 08xxxxxxxxxx (10–13 digit).'
+    return
+  }
+
+  const phoneDisplay = form.phone.replace(/^[\s.-]+|[\s.-]+$/g, '') || '-'
+
   const orderLines = cartItems.value.map(
     (item, index) =>
       `${index + 1}. ${itemLabel(item)} x${item.qty} @ ${priceLabel(item)} = ${
@@ -66,11 +124,8 @@ const submitForm = () => {
     '',
     '*Data Pelanggan*',
     `Nama: ${form.name}`,
-    `No. HP/WA: ${form.phone || '-'}`,
-    `Jenis: ${form.type}`,
-    `Tanggal: ${form.date || '-'}`,
-    `Jam: ${form.time || '-'}`,
-    `Jumlah Porsi: ${form.guests || '-'}`,
+    `No. HP/WA: ${phoneDisplay}`,
+    `Tanggal & Jam Pesan: ${formatOrderDateTime()}`,
     '',
     '*Detail Pesanan*',
     ...orderLines,
@@ -89,10 +144,6 @@ const submitForm = () => {
   clearCart()
   form.name = ''
   form.phone = ''
-  form.type = 'Pemesanan'
-  form.date = ''
-  form.time = ''
-  form.guests = ''
   form.note = ''
 
   setTimeout(() => {
@@ -207,35 +258,19 @@ const submitForm = () => {
             <input v-model="form.name" type="text" required placeholder="Nama Anda" />
           </label>
           <label>
-            <span>No. HP / WhatsApp</span>
-            <input v-model="form.phone" type="tel" required placeholder="08xxxxxxxxxx" />
-          </label>
-        </div>
-
-        <div class="form-grid">
-          <label>
-            <span>Jenis Kebutuhan</span>
-            <select v-model="form.type">
-              <option>Pemesanan</option>
-              <option>Takeaway</option>
-              <option>Delivery</option>
-              <option>Pesanan Rombongan</option>
-            </select>
-          </label>
-          <label>
-            <span>Jumlah Porsi</span>
-            <input v-model="form.guests" type="number" min="1" placeholder="Contoh: 4" />
-          </label>
-        </div>
-
-        <div class="form-grid">
-          <label>
-            <span>Tanggal</span>
-            <input v-model="form.date" type="date" />
-          </label>
-          <label>
-            <span>Jam</span>
-            <input v-model="form.time" type="time" />
+            <span>No. HP / WhatsApp <em class="optional">(opsional)</em></span>
+            <input
+              :value="form.phone"
+              type="tel"
+              inputmode="tel"
+              autocomplete="tel"
+              aria-describedby="phone-help"
+              placeholder="08xxxxxxxxxx"
+              @input="handlePhoneInput"
+            />
+            <small id="phone-help" class="field-help">
+              Boleh dikosongkan. Nomor Indonesia diawali 08, maksimal 13 digit.
+            </small>
           </label>
         </div>
 
@@ -340,6 +375,19 @@ const submitForm = () => {
   font-weight: 600;
   font-size: 0.9rem;
   margin-bottom: 0.45rem;
+}
+.contact-form .optional {
+  font-style: normal;
+  font-weight: 400;
+  color: var(--muted);
+}
+.contact-form .field-help {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--muted);
+  line-height: 1.4;
 }
 .contact-form input,
 .contact-form textarea,
