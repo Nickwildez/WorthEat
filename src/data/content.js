@@ -11,6 +11,7 @@ export const navItems = [
   { label: 'Tentang', href: '#about' },
   { label: 'Menu', href: '#menu' },
   { label: 'Galeri', href: '#gallery' },
+  { label: 'Order Online', href: '#order-online' },
   { label: 'Kontak', href: '#contact' },
 ]
 
@@ -73,7 +74,7 @@ export const menuItems = [
     id: 'menu-06',
     name: 'Dimsum Original',
     category: 'Dimsum',
-    desc: 'Dimsum original dengan isian ayam dan udang, tersedia dalam berbagai ukuran.',
+    desc: 'Dimsum original dengan isian ayam, tersedia dalam berbagai ukuran.',
     price: 'Mulai Rp16.000',
     priceNumber: 16000,
     image: '/images/dimsum-original.jpeg',
@@ -114,7 +115,7 @@ export const menuItems = [
     id: 'menu-09',
     name: 'Cireng Kuah Creamy',
     category: 'Cireng',
-    desc: 'Cireng kuah dengan saus creamy yang gurih dan lembut.',
+    desc: 'Cireng kuah creamy yang gurih dan lembut.',
     price: 'Rp17.000',
     priceNumber: 17000,
     image: '/images/menu/menu-14.jpeg',

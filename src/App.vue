@@ -4,6 +4,7 @@ import HeroSection from "./components/HeroSection.vue";
 import AboutSection from "./components/AboutSection.vue";
 import MenuSection from "./components/MenuSection.vue";
 import GallerySection from "./components/GallerySection.vue";
+import OrderPlatformsSection from "./components/OrderPlatformsSection.vue";
 import ContactSection from "./components/ContactSection.vue";
 import SiteFooter from "./components/SiteFooter.vue";
 import { useScrollToSection } from "./composables/useScrollToSection";
@@ -33,6 +34,7 @@ const handleOrderItem = () => {
       <AboutSection />
       <MenuSection @order-item="handleOrderItem" />
       <GallerySection />
+      <OrderPlatformsSection />
       <ContactSection />
     </main>
     <SiteFooter />
